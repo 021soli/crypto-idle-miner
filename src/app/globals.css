@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #070907;
+  --color-surface: #0d120d;
+  --color-surface-raised: #131a13;
+  --color-border: #1e2c1e;
+  --color-accent: #38ff7a;
+  --color-accent-dim: #1f7a3f;
+  --color-warn: #ffb020;
+  --color-text: #d8ffe0;
+  --color-text-muted: #4f6b53;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-dim: var(--color-accent-dim);
+  --color-warn: var(--color-warn);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(56, 255, 122, 0.02) 0px,
+    rgba(56, 255, 122, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.glow {
+  text-shadow: 0 0 8px rgba(56, 255, 122, 0.45);
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 6px rgba(56, 255, 122, 0.35);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(56, 255, 122, 0.7);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes rise-fade {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.animate-rise-fade {
+  animation: rise-fade 0.8s ease-out forwards;
+}
